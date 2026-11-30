@@ -183,7 +183,7 @@
 
         const thead = document.createElement("thead");
         const headRow = document.createElement("tr");
-        ["Student", "Username", "Kinematics", "Force and Motion", "Last active"].forEach((label) => {
+        ["Student", "Username", "Kinematics", "Force and Motion", "Energy and Motion", "Last active"].forEach((label) => {
             const th = document.createElement("th");
             th.textContent = label;
             headRow.append(th);
@@ -202,10 +202,12 @@
             kinematics.textContent = topicCell(row, "kinematics");
             const force = document.createElement("td");
             force.textContent = topicCell(row, "force");
+            const energy = document.createElement("td");
+            energy.textContent = topicCell(row, "energy");
             const last = document.createElement("td");
             last.textContent = formatDate(row.last_attempt_at);
             last.className = "muted";
-            tr.append(name, username, kinematics, force, last);
+            tr.append(name, username, kinematics, force, energy, last);
             tbody.append(tr);
         });
 
@@ -220,6 +222,9 @@
         const forceScores = progressRows
             .map((row) => row.force_best)
             .filter((score) => score !== null && score !== undefined);
+        const energyScores = progressRows
+            .map((row) => row.energy_best)
+            .filter((score) => score !== null && score !== undefined);
         const average = (scores) => scores.length
             ? (scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(1)
             : "—";
@@ -229,7 +234,8 @@
             progressRows.length + " students",
             totalAttempts + " attempts",
             "Kinematics avg best " + average(kinematicsScores) + "/10",
-            "Force avg best " + average(forceScores) + "/10"
+            "Force avg best " + average(forceScores) + "/10",
+            "Energy avg best " + average(energyScores) + "/10"
         ].forEach((text) => {
             const span = document.createElement("span");
             span.textContent = text;

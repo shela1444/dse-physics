@@ -46,7 +46,8 @@
 
     function topicCard(topic, label, best, latest, attempts, lastAt) {
         const card = document.createElement("article");
-        card.className = "progress-card" + (topic === "force" ? " force" : "");
+        card.className = "progress-card" +
+            (topic === "force" ? " force" : topic === "energy" ? " energy" : "");
 
         const head = document.createElement("div");
         head.className = "progress-card-head";
@@ -156,6 +157,14 @@
                     row.force_latest,
                     row.force_attempts,
                     row.force_last_at
+                ),
+                topicCard(
+                    "energy",
+                    "Energy and Motion",
+                    row.energy_best,
+                    row.energy_latest,
+                    row.energy_attempts,
+                    row.energy_last_at
                 )
             );
 

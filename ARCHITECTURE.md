@@ -14,6 +14,7 @@ A Class B revision site for HKDSE Physics. The homepage links to topic summaries
 | Teacher dashboard | `https://shela1444.github.io/dse-physics/concept-check/teacher.html` |
 | Kinematics quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=kinematics` |
 | Force and Motion quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=force` |
+| Energy and Motion quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=energy` |
 
 ## Deployment layout
 
@@ -39,7 +40,8 @@ dse-physics/
 │   │   └── students-template.csv
 │   ├── RS_HKDSE_M_Mechanics_TF_Quiz.html
 │   ├── RS_HKDSE_M_Kinematics.html
-│   └── RS_HKDSE_M_Force and Motion.html
+│   ├── RS_HKDSE_M_Force and Motion.html
+│   └── RS_HKDSE_M_Energy and Motion.html
 └── supabase/
     ├── config.toml
     ├── bootstrap_teacher.sql
@@ -86,7 +88,7 @@ Student synthetic addresses are never used for email delivery. Student accounts 
 - `concept_check_classes`
 - `concept_check_memberships`
 - `concept_check_attempts`
-- `concept_check_student_progress` view
+- `concept_check_student_progress` view with aggregates for Kinematics, Force and Motion, and Energy and Motion
 
 Every completed quiz by a signed-in student creates one attempt row containing:
 

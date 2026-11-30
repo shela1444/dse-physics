@@ -12,6 +12,9 @@
     --teal-dark: #175a4a;
     --teal-soft: #e9f6f2;
     --gold: #f4b942;
+    --amber: #b7791f;
+    --amber-dark: #8a5a0b;
+    --amber-soft: #fff8e7;
     --bg: #f4f8fb;
     --surface: #ffffff;
     --ink: #1e2a3a;
@@ -164,7 +167,7 @@
 
 .progress-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-top: 18px;
 }
@@ -178,6 +181,10 @@
 
 .progress-card.force {
     background: #f8fcfb;
+}
+
+.progress-card.energy {
+    background: #fffdf7;
 }
 
 .progress-card-head {
@@ -201,6 +208,10 @@
 
 .progress-card.force .progress-best {
     color: var(--teal);
+}
+
+.progress-card.energy .progress-best {
+    color: var(--amber-dark);
 }
 
 .progress-best small {
@@ -594,7 +605,7 @@ body.auth-page {
 
 .progress-table {
     width: 100%;
-    min-width: 720px;
+    min-width: 900px;
     border-collapse: collapse;
     background: #ffffff;
     font-size: 0.76rem;
