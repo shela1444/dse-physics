@@ -267,19 +267,64 @@
         loading.textContent = "Loading class progress...";
         els.progressContainer.append(loading);
 
-        const { data, error } = await auth.client
-            .from("concept_check_student_progress")
-            .select("*")
-            .eq("class_id", classId)
-            .order("display_name", { ascending: true });
+        const [progressResult, energyResult] = await Promise.all([
+            auth.client
+                .from("concept_check_student_progress")
+                .select("*")
+                .eq("class_id", classId)
+                .order("display_name", { ascending: true }),
+            auth.client
+                .from("concept_check_attempts")
+                .select("user_id, score, completed_at")
+                .eq("class_id", classId)
+                .eq("topic", "energy")
+                .order("completed_at", { ascending: false })
+        ]);
 
         if (token !== progressRequest) return;
-        if (error) {
-            renderProgressEmpty("Could not load class progress: " + error.message);
+        if (progressResult.error) {
+            renderProgressEmpty("Could not load class progress: " + progressResult.error.message);
+            return;
+        }
+        if (energyResult.error) {
+            renderProgressEmpty("Could not load Energy progress: " + energyResult.error.message);
             return;
         }
 
-        progressRows = data || [];
+        const energyByUser = new Map();
+        (energyResult.data || []).forEach((attempt) => {
+            const stats = energyByUser.get(attempt.user_id) || {
+                attempts: 0,
+                best: null,
+                latest: null,
+                lastAt: null
+            };
+            stats.attempts += 1;
+            stats.best = stats.best === null ? attempt.score : Math.max(stats.best, attempt.score);
+
+            const completedAt = attempt.completed_at ? new Date(attempt.completed_at) : null;
+            if (!stats.lastAt || (completedAt && completedAt > new Date(stats.lastAt))) {
+                stats.latest = attempt.score;
+                stats.lastAt = attempt.completed_at;
+            }
+            energyByUser.set(attempt.user_id, stats);
+        });
+
+        progressRows = (progressResult.data || []).map((row) => {
+            const energy = energyByUser.get(row.user_id) || {
+                attempts: 0,
+                best: null,
+                latest: null,
+                lastAt: null
+            };
+            return {
+                ...row,
+                energy_attempts: energy.attempts,
+                energy_best: energy.best,
+                energy_latest: energy.latest,
+                energy_last_at: energy.lastAt
+            };
+        });
         renderProgressTable();
     }
 

@@ -46,7 +46,8 @@ dse-physics/
     ├── config.toml
     ├── bootstrap_teacher.sql
     ├── migrations/
-    │   └── 20261112000000_concept_check.sql
+    │   ├── 20261112000000_concept_check.sql
+    │   └── 20261113000000_username_only_login.sql
     └── functions/
         └── concept-check-admin/
             └── index.ts
@@ -88,7 +89,8 @@ Student synthetic addresses are never used for email delivery. Student accounts 
 - `concept_check_classes`
 - `concept_check_memberships`
 - `concept_check_attempts`
-- `concept_check_student_progress` view with aggregates for Kinematics, Force and Motion, and Energy and Motion
+- `concept_check_student_progress` view with Kinematics and Force and Motion aggregates
+- Energy and Motion progress is aggregated client-side from the existing attempts data
 
 Every completed quiz by a signed-in student creates one attempt row containing:
 

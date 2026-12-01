@@ -44,6 +44,41 @@
         subtitle.textContent = "Only account-synced attempts are shown here.";
     }
 
+    const TOPIC_KEYS = ["kinematics", "force", "energy"];
+
+    function emptyTopicStats() {
+        return TOPIC_KEYS.reduce((stats, topic) => {
+            stats[topic] = {
+                attempts: 0,
+                best: null,
+                latest: null,
+                lastAt: null
+            };
+            return stats;
+        }, {});
+    }
+
+    function aggregateAttempts(attempts) {
+        const stats = emptyTopicStats();
+
+        attempts.forEach((attempt) => {
+            if (!stats[attempt.topic]) return;
+            const topicStats = stats[attempt.topic];
+            topicStats.attempts += 1;
+            topicStats.best = topicStats.best === null
+                ? attempt.score
+                : Math.max(topicStats.best, attempt.score);
+
+            const completedAt = attempt.completed_at ? new Date(attempt.completed_at) : null;
+            if (!topicStats.lastAt || (completedAt && completedAt > new Date(topicStats.lastAt))) {
+                topicStats.latest = attempt.score;
+                topicStats.lastAt = attempt.completed_at;
+            }
+        });
+
+        return stats;
+    }
+
     function topicCard(topic, label, best, latest, attempts, lastAt) {
         const card = document.createElement("article");
         card.className = "progress-card" +
@@ -116,27 +151,36 @@
             }
 
             const activeClassId = auth.activeClassFor(context);
-            const { data, error } = await auth.client
-                .from("concept_check_student_progress")
-                .select("*")
-                .eq("user_id", context.user.id);
+            if (!activeClassId) {
+                showMessage("No class membership was found for this account. Ask your teacher to add you to a class.", false);
+                return;
+            }
+
+            const [attemptResult, classResult] = await Promise.all([
+                auth.client
+                    .from("concept_check_attempts")
+                    .select("topic, score, completed_at")
+                    .eq("user_id", context.user.id)
+                    .eq("class_id", activeClassId)
+                    .order("completed_at", { ascending: false }),
+                auth.client
+                    .from("concept_check_classes")
+                    .select("name")
+                    .eq("id", activeClassId)
+                    .maybeSingle()
+            ]);
 
             if (token !== refreshToken) return;
 
-            if (error) {
+            if (attemptResult.error) {
                 showMessage("Could not load saved progress right now.", false);
                 return;
             }
 
-            const rows = (data || []).filter((row) => !activeClassId || row.class_id === activeClassId);
-            const row = rows[0];
+            const stats = aggregateAttempts(attemptResult.data || []);
+            const className = classResult.data && classResult.data.name;
 
-            if (!row) {
-                showMessage("No saved progress yet. Sign in and complete a quiz to start tracking your scores.", false);
-                return;
-            }
-
-            subtitle.textContent = (row.class_name ? row.class_name + " · " : "") +
+            subtitle.textContent = (className ? className + " · " : "") +
                 "Only account-synced attempts are shown here.";
 
             const grid = document.createElement("div");
@@ -145,26 +189,26 @@
                 topicCard(
                     "kinematics",
                     "Kinematics",
-                    row.kinematics_best,
-                    row.kinematics_latest,
-                    row.kinematics_attempts,
-                    row.kinematics_last_at
+                    stats.kinematics.best,
+                    stats.kinematics.latest,
+                    stats.kinematics.attempts,
+                    stats.kinematics.lastAt
                 ),
                 topicCard(
                     "force",
                     "Force and Motion",
-                    row.force_best,
-                    row.force_latest,
-                    row.force_attempts,
-                    row.force_last_at
+                    stats.force.best,
+                    stats.force.latest,
+                    stats.force.attempts,
+                    stats.force.lastAt
                 ),
                 topicCard(
                     "energy",
                     "Energy and Motion",
-                    row.energy_best,
-                    row.energy_latest,
-                    row.energy_attempts,
-                    row.energy_last_at
+                    stats.energy.best,
+                    stats.energy.latest,
+                    stats.energy.attempts,
+                    stats.energy.lastAt
                 )
             );
 
