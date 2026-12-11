@@ -1248,17 +1248,17 @@
             {
                 id: "EN4",
                 topic: "energy",
-                statement: "The work-energy theorem states that the net work done on an object equals its change in kinetic energy.",
+                statement: "The work-energy theorem states that the work done by the net force on an object equals its change in kinetic energy.",
                 answer: true,
-                explanation: "The work-energy theorem is W_net = \u0394KE. It applies to the net work done by all forces.",
+                explanation: "The work done by the net force includes the work done by all forces, including gravity (weight). The net work changes the object's kinetic energy only.",
                 source: "Energy and Motion \u00a72"
             },
             {
                 id: "EN5",
                 topic: "energy",
-                statement: "Mechanical energy is always conserved, even when friction acts.",
+                statement: "The mechanical energy of an object is always conserved, even when friction acts.",
                 answer: false,
-                explanation: "Friction does negative non-conservative work, so mechanical energy is not conserved when friction acts.",
+                explanation: "Friction does negative non-conservative work, so the mechanical energy of the object is not conserved when friction acts.",
                 source: "Energy and Motion \u00a73"
             },
             {
@@ -1301,6 +1301,88 @@
                 explanation: "For a uniform gravitational field, \u0394PE = m g \u0394h. Only the vertical displacement \u0394h matters; the path and horizontal movement do not change the change in gravitational potential energy.",
                 source: "Energy and Motion \u00a72"
             }
+            ],
+            momentum: [
+            {
+                id: "MO1",
+                topic: "momentum",
+                statement: "Momentum is a scalar because it is calculated from mass and speed.",
+                answer: false,
+                explanation: "Momentum is a vector, p = m v. Its direction is the same as the velocity, so opposite velocities give opposite momenta.",
+                source: "Momentum \u00a71"
+            },
+            {
+                id: "MO2",
+                topic: "momentum",
+                statement: "The area under a force-time graph represents the change in momentum.",
+                answer: true,
+                explanation: "Impulse is the area under a force-time graph, and impulse equals the change in momentum: F \u0394t = \u0394p.",
+                source: "Momentum \u00a72"
+            },
+            {
+                id: "MO3",
+                topic: "momentum",
+                statement: "In an isolated system with zero net external force, total momentum is conserved.",
+                answer: true,
+                explanation: "Conservation of momentum applies when the net external force on the system is zero.",
+                source: "Momentum \u00a73"
+            },
+            {
+                id: "MO4",
+                topic: "momentum",
+                statement: "Both total momentum and total kinetic energy of a system are conserved in all collisions.",
+                answer: false,
+                explanation: "Momentum is conserved in all collisions when the net external force is zero, but kinetic energy is conserved only in elastic collisions.",
+                source: "Momentum \u00a74 and \u00a76.2"
+            },
+            {
+                id: "MO5",
+                topic: "momentum",
+                statement: "For an inelastic collision, neither total momentum nor total kinetic energy of the system is conserved.",
+                answer: false,
+                explanation: "In an inelastic collision, total momentum is conserved, but total kinetic energy is not. Some kinetic energy is transformed into heat, sound, or deformation.",
+                source: "Momentum \u00a74"
+            },
+            {
+                id: "MO6",
+                topic: "momentum",
+                statement: "For a fixed change in momentum, increasing the impact time increases the average impact force.",
+                answer: false,
+                explanation: "Since F_avg = \u0394p / \u0394t, increasing the impact time for the same \u0394p reduces the average force.",
+                source: "Momentum \u00a75"
+            },
+            {
+                id: "MO7",
+                topic: "momentum",
+                statement: "When a ball bounces vertically off the ground, the normal reaction from the ground equals \u0394p / \u0394t only.",
+                answer: false,
+                explanation: "The rate of change of momentum equals the net force. Taking upward positive, N - mg = \u0394p/\u0394t, so the normal reaction also includes the ball's weight.",
+                source: "Momentum \u00a76.1"
+            },
+            {
+                id: "MO8",
+                topic: "momentum",
+                statement: "Two objects with equal mass and equal speed always have equal momentum.",
+                answer: false,
+                explanation: "Momentum is a vector. If the objects move in opposite directions, their momenta have equal magnitudes but opposite directions, so the momenta are not equal.",
+                source: "Momentum \u00a71"
+            },
+            {
+                id: "MO9",
+                topic: "momentum",
+                statement: "In a one-dimensional elastic collision, the relative speed of approach equals the relative speed of separation.",
+                answer: true,
+                explanation: "For a one-dimensional elastic collision, u\u2081 - u\u2082 = -(v\u2081 - v\u2082). This is a useful check alongside momentum conservation.",
+                source: "Momentum \u00a74"
+            },
+            {
+                id: "MO10",
+                topic: "momentum",
+                statement: "If two fragments from an explosion initially at rest have equal momentum magnitudes, the lighter fragment has the greater kinetic energy.",
+                answer: true,
+                explanation: "Using KE = p\u00b2/(2m), equal momentum magnitudes give KE \u221d 1/m. The lighter fragment therefore has the greater kinetic energy.",
+                source: "Momentum \u00a76.3"
+            }
             ]
         };
 
@@ -1328,6 +1410,14 @@
                 summaryPath: "RS_HKDSE_M_Energy%20and%20Motion.html",
                 intro: "Ten misconception-focused statements on work, energy, and power. Answer one at a time and use the feedback to sharpen your understanding.",
                 startCopy: "Each question targets a definition, energy relationship, or common exam mistake in work, energy, and power. You will see the correct answer and a short explanation immediately after choosing."
+            },
+            momentum: {
+                label: "Momentum",
+                eyebrow: "HKDSE Physics \u00b7 Momentum",
+                summaryLabel: "Momentum",
+                summaryPath: "RS_HKDSE_M_Momentum.html",
+                intro: "Ten misconception-focused statements on impulse, momentum, collisions, and explosions. Answer one at a time and use the feedback to sharpen your understanding.",
+                startCopy: "Each question targets a definition, conservation law, or common collision mistake. You will see the correct answer and a short explanation immediately after choosing."
             }
         };
 

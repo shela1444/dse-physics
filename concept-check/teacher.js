@@ -183,7 +183,7 @@
 
         const thead = document.createElement("thead");
         const headRow = document.createElement("tr");
-        ["Student", "Username", "Kinematics", "Force and Motion", "Energy and Motion", "Last active"].forEach((label) => {
+        ["Student", "Username", "Kinematics", "Force and Motion", "Energy and Motion", "Momentum", "Last active"].forEach((label) => {
             const th = document.createElement("th");
             th.textContent = label;
             headRow.append(th);
@@ -204,10 +204,12 @@
             force.textContent = topicCell(row, "force");
             const energy = document.createElement("td");
             energy.textContent = topicCell(row, "energy");
+            const momentum = document.createElement("td");
+            momentum.textContent = topicCell(row, "momentum");
             const last = document.createElement("td");
             last.textContent = formatDate(row.last_attempt_at);
             last.className = "muted";
-            tr.append(name, username, kinematics, force, energy, last);
+            tr.append(name, username, kinematics, force, energy, momentum, last);
             tbody.append(tr);
         });
 
@@ -225,6 +227,9 @@
         const energyScores = progressRows
             .map((row) => row.energy_best)
             .filter((score) => score !== null && score !== undefined);
+        const momentumScores = progressRows
+            .map((row) => row.momentum_best)
+            .filter((score) => score !== null && score !== undefined);
         const average = (scores) => scores.length
             ? (scores.reduce((sum, score) => sum + score, 0) / scores.length).toFixed(1)
             : "—";
@@ -235,7 +240,8 @@
             totalAttempts + " attempts",
             "Kinematics avg best " + average(kinematicsScores) + "/10",
             "Force avg best " + average(forceScores) + "/10",
-            "Energy avg best " + average(energyScores) + "/10"
+            "Energy avg best " + average(energyScores) + "/10",
+            "Momentum avg best " + average(momentumScores) + "/10"
         ].forEach((text) => {
             const span = document.createElement("span");
             span.textContent = text;
@@ -267,7 +273,7 @@
         loading.textContent = "Loading class progress...";
         els.progressContainer.append(loading);
 
-        const [progressResult, energyResult] = await Promise.all([
+        const [progressResult, extraResult] = await Promise.all([
             auth.client
                 .from("concept_check_student_progress")
                 .select("*")
@@ -275,9 +281,9 @@
                 .order("display_name", { ascending: true }),
             auth.client
                 .from("concept_check_attempts")
-                .select("user_id, score, completed_at")
+                .select("user_id, topic, score, completed_at")
                 .eq("class_id", classId)
-                .eq("topic", "energy")
+                .in("topic", ["energy", "momentum"])
                 .order("completed_at", { ascending: false })
         ]);
 
@@ -286,19 +292,25 @@
             renderProgressEmpty("Could not load class progress: " + progressResult.error.message);
             return;
         }
-        if (energyResult.error) {
-            renderProgressEmpty("Could not load Energy progress: " + energyResult.error.message);
+        if (extraResult.error) {
+            renderProgressEmpty("Could not load topic progress: " + extraResult.error.message);
             return;
         }
 
-        const energyByUser = new Map();
-        (energyResult.data || []).forEach((attempt) => {
-            const stats = energyByUser.get(attempt.user_id) || {
+        function emptyTopicStats() {
+            return {
                 attempts: 0,
                 best: null,
                 latest: null,
                 lastAt: null
             };
+        }
+
+        const extraByUser = new Map();
+        (extraResult.data || []).forEach((attempt) => {
+            if (!["energy", "momentum"].includes(attempt.topic)) return;
+            const userStats = extraByUser.get(attempt.user_id) || {};
+            const stats = userStats[attempt.topic] || emptyTopicStats();
             stats.attempts += 1;
             stats.best = stats.best === null ? attempt.score : Math.max(stats.best, attempt.score);
 
@@ -307,22 +319,24 @@
                 stats.latest = attempt.score;
                 stats.lastAt = attempt.completed_at;
             }
-            energyByUser.set(attempt.user_id, stats);
+            userStats[attempt.topic] = stats;
+            extraByUser.set(attempt.user_id, userStats);
         });
 
         progressRows = (progressResult.data || []).map((row) => {
-            const energy = energyByUser.get(row.user_id) || {
-                attempts: 0,
-                best: null,
-                latest: null,
-                lastAt: null
-            };
+            const extra = extraByUser.get(row.user_id) || {};
+            const energy = extra.energy || emptyTopicStats();
+            const momentum = extra.momentum || emptyTopicStats();
             return {
                 ...row,
                 energy_attempts: energy.attempts,
                 energy_best: energy.best,
                 energy_latest: energy.latest,
-                energy_last_at: energy.lastAt
+                energy_last_at: energy.lastAt,
+                momentum_attempts: momentum.attempts,
+                momentum_best: momentum.best,
+                momentum_latest: momentum.latest,
+                momentum_last_at: momentum.lastAt
             };
         });
         renderProgressTable();

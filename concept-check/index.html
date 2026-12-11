@@ -18,6 +18,9 @@
             --amber: #b7791f;
             --amber-dark: #8a5a0b;
             --amber-soft: #fff8e7;
+            --violet: #6d5bd0;
+            --violet-dark: #4f3fb0;
+            --violet-soft: #f0edff;
             --bg: #f4f8fb;
             --surface: #ffffff;
             --ink: #1e2a3a;
@@ -158,7 +161,7 @@
 
         .topic-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
         }
 
@@ -192,6 +195,10 @@
 
         .topic-card.energy::before {
             background: linear-gradient(90deg, var(--amber), var(--gold));
+        }
+
+        .topic-card.momentum::before {
+            background: linear-gradient(90deg, var(--violet), #9a8ce8);
         }
 
         .topic-card:hover {
@@ -236,6 +243,11 @@
             color: var(--amber-dark);
         }
 
+        .topic-card.momentum .question-pill {
+            background: var(--violet-soft);
+            color: var(--violet-dark);
+        }
+
         .topic-icon {
             display: grid;
             place-items: center;
@@ -255,6 +267,11 @@
         .topic-card.energy .topic-icon {
             background: var(--amber-soft);
             color: var(--amber-dark);
+        }
+
+        .topic-card.momentum .topic-icon {
+            background: var(--violet-soft);
+            color: var(--violet-dark);
         }
 
         .topic-icon svg {
@@ -347,6 +364,11 @@
             box-shadow: 0 8px 17px rgba(183, 121, 31, 0.22);
         }
 
+        .topic-card.momentum .btn-primary {
+            background: linear-gradient(180deg, #8170db, var(--violet-dark));
+            box-shadow: 0 8px 17px rgba(109, 91, 208, 0.22);
+        }
+
         .btn-secondary {
             border-color: var(--border);
             background: #ffffff;
@@ -386,18 +408,6 @@
             text-align: center;
         }
 
-        @media (max-width: 980px) {
-            .topic-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .topic-card.energy {
-                grid-column: 1 / -1;
-                width: calc(50% - 9px);
-                justify-self: center;
-            }
-        }
-
         @media (max-width: 720px) {
             .shell {
                 width: min(100% - 22px, 1080px);
@@ -423,12 +433,6 @@
 
             .topic-card {
                 min-height: 0;
-            }
-
-            .topic-card.energy {
-                grid-column: auto;
-                width: auto;
-                justify-self: stretch;
             }
         }
 
@@ -487,7 +491,7 @@
                         <h2 id="set-title">Choose a topic</h2>
                         <p>Choose a summary to revise the concepts or go straight to the topic quiz.</p>
                     </div>
-                    <span class="set-count">3 topics available</span>
+                    <span class="set-count">4 topics available</span>
                 </div>
 
                 <div class="topic-grid">
@@ -592,6 +596,42 @@
                                 Start quiz <span aria-hidden="true">&rarr;</span>
                             </a>
                             <a class="btn btn-secondary" href="RS_HKDSE_M_Energy%20and%20Motion.html">
+                                Read summary
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="topic-card momentum" aria-labelledby="momentum-title">
+                        <div class="card-top">
+                            <span class="card-index">TOPIC 04</span>
+                            <span class="question-pill">10 questions</span>
+                        </div>
+
+                        <div class="topic-icon" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="30" cy="24" r="8"></circle>
+                                <path d="M6 18h10"></path>
+                                <path d="M4 24h12"></path>
+                                <path d="M6 30h10"></path>
+                            </svg>
+                        </div>
+
+                        <h3 id="momentum-title">Momentum</h3>
+                        <p class="topic-description">
+                            Impulse, conservation of momentum, collisions, and explosions.
+                        </p>
+                        <ul class="topic-tags" aria-label="Momentum topics">
+                            <li>Impulse</li>
+                            <li>Conservation</li>
+                            <li>Collisions</li>
+                        </ul>
+                        <p class="signin-note">Sign in required to start the quiz.</p>
+
+                        <div class="card-actions">
+                            <a class="btn btn-primary" href="RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=momentum">
+                                Start quiz <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a class="btn btn-secondary" href="RS_HKDSE_M_Momentum.html">
                                 Read summary
                             </a>
                         </div>

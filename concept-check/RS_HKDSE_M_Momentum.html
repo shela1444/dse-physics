@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HKDSE Physics - Linear Momentum Revision</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            margin: 2cm;
+            color: #1e2a3a;
+            background-color: #fff;
+        }
+        h1 {
+            text-align: center;
+            color: #1e466e;
+            border-bottom: 3px solid #2c7da0;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #1f6392;
+            border-left: 5px solid #2c7da0;
+            padding-left: 12px;
+            margin: 25px 0 15px 0;
+            background: #f0f7fc;
+            border-radius: 0 8px 8px 0;
+        }
+        h3 {
+            color: #1e6f5c;
+            margin: 18px 0 10px 0;
+            border-bottom: 1px dashed #9bc2d4;
+            padding-bottom: 4px;
+        }
+        .equation-box {
+            background-color: #eef4ff;
+            border: 2px solid #2c7da0;
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 12pt;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .equation {
+            font-family: 'Courier New', 'Times New Roman', monospace;
+            font-weight: 600;
+            font-size: 13pt;
+            color: #004070;
+        }
+        .key-point {
+            background-color: #fff8e7;
+            border-left: 4px solid #f4b942;
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+        .exam-tip {
+            background-color: #e0f7e8;
+            border-left: 4px solid #2e7d64;
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+        .warning {
+            background-color: #ffe6e5;
+            border-left: 4px solid #c7362b;
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 10.5pt;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        th, td {
+            border: 1px solid #bdd3e6;
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+        th {
+            background-color: #2c7da0;
+            color: white;
+            font-weight: 600;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .color-section {
+            background-color: #eef4fa;
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin: 20px 0;
+            border: 1px solid #bbd4e9;
+        }
+        .formula-card {
+            background: #f9fafc;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 5px solid #2c7da0;
+        }
+        @media print {
+            body { margin: 1.2cm; }
+            .page-break { page-break-before: always; }
+        }
+        footer {
+            text-align: center;
+            font-size: 9pt;
+            color: #5e7e8c;
+            margin-top: 30px;
+            border-top: 1px solid #cbdbe2;
+            padding-top: 12px;
+        }
+        .badge {
+            background-color: #1f6392;
+            color: white;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 9pt;
+            display: inline-block;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Linear Momentum – Mechanics Revision</h1>
+<p style="text-align: center;"><strong>HKDSE Physics (Compulsory Part)</strong><br>
+Based on syllabus & past paper trends (1990–2023) | Impulse, conservation, elastic & inelastic collisions</p>
+<hr>
+
+<h2>📌 1. Momentum – Definition & Nature</h2>
+<div class="key-point">
+    <strong>Momentum (p)</strong> = mass × velocity &nbsp; → &nbsp; p = m v<br>
+    – Vector quantity, direction same as velocity.<br>
+    – Unit: kg·m/s (or N·s).<br>
+    – An object's momentum describes its "quantity of motion".
+</div>
+<div class="exam-tip">
+    ✅ <strong>Vector recognition:</strong> momentum is a vector (1991/II/1, 1997/II/4). Kinetic energy and work are scalars.
+</div>
+
+<hr>
+
+<h2>⚡ 2. Impulse & Newton's Second Law (Momentum Form)</h2>
+<div class="equation-box">
+    <p class="equation">F<sub>net</sub> = Δp / Δt &nbsp; → &nbsp; Impulse = F Δt = Δp = m Δv</p>
+    <p>Impulse = change in momentum. Area under force‑time graph = impulse = Δp.</p>
+</div>
+<div class="key-point">
+    <strong>Why this form is useful:</strong> In collisions, force is often not constant. Using momentum change gives the <strong>average net force</strong> without needing acceleration details.
+</div>
+
+<h3>Example (Kicking a football) – from notes</h3>
+<p>Football mass 0.4 kg, initial velocity left 10 m/s, final velocity right 20 m/s, contact time 0.01 s.<br>
+Take right as positive. Δp = m(v – u) = 0.4 × (20 – (–10)) = 0.4 × 30 = 12 kg·m/s.<br>
+Average force = Δp / Δt = 12 / 0.01 = 1200 N (to the right).</p>
+
+<div class="exam-tip">
+    📌 <strong>Past paper (2002/II/2):</strong> Area under F‑t graph = change of momentum.
+</div>
+
+<hr>
+
+<h2>🔄 3. Conservation of Linear Momentum</h2>
+<div class="color-section">
+    <p><strong>Law of Conservation of Momentum:</strong><br>
+    For a system with <strong>zero net external force</strong>, the total momentum remains constant.<br>
+    i.e., total momentum before = total momentum after.</p>
+    <p>This applies to all types of collisions (elastic, inelastic) and explosions, provided no external horizontal forces (e.g., friction) act.</p>
+</div>
+
+<h3>Key points for applying conservation:</h3>
+<ul>
+    <li>Choose a system – include all objects that interact.</li>
+    <li>Ensure no net external force in the direction of interest (e.g., horizontal motion on smooth surface).</li>
+    <li>Define a positive direction and stick to it.</li>
+    <li>Write: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂.</li>
+</ul>
+
+<div class="exam-tip">
+    ✅ <strong>Common misconception:</strong> In a car colliding with a wall, momentum is not conserved because the wall is fixed to Earth – an external force acts. Momentum conservation only applies to the system if it is isolated.
+</div>
+
+<h3>Example 1 – Car and truck (from notes)</h3>
+<p>Car (1000 kg) collides head‑on with truck (4000 kg, 20 m/s). They stick together and move at 5 m/s in truck's original direction. Find car's speed before collision.<br>
+Let car's initial velocity = v (unknown). Take truck's direction as positive.<br>
+Before: m<sub>c</sub>v + m<sub>t</sub>(20) = 1000v + 4000×20 = 1000v + 80000.<br>
+After: (1000+4000)×5 = 5000×5 = 25000.<br>
+1000v + 80000 = 25000 → 1000v = –55000 → v = –55 m/s (i.e., 55 m/s opposite to truck).</p>
+
+<h3>Example 2 – Recoil (explosion)</h3>
+<p>Bullet (10 g = 0.01 kg) fired from 5 kg rifle at 200 m/s. Find recoil speed.<br>
+Before: total momentum = 0. After: m<sub>b</sub>v<sub>b</sub> + m<sub>r</sub>v<sub>r</sub> = 0 → 0.01×200 + 5×v<sub>r</sub> = 0 → 2 + 5v<sub>r</sub> = 0 → v<sub>r</sub> = –0.4 m/s (opposite to bullet).</p>
+
+<hr>
+
+<h2>💥 4. Types of Collisions</h2>
+<table>
+    <thead>
+        <tr><th>Type</th><th>Momentum Conservation</th><th>Kinetic Energy Conservation</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Elastic</td><td>Yes</td><td>Yes</td><td>Steel balls, gas molecules</td></tr>
+        <tr><td>Inelastic</td><td>Yes</td><td>No (some KE lost to heat, sound, deformation)</td><td>Most real collisions</td></tr>
+        <tr><td>Perfectly inelastic</td><td>Yes</td><td>Maximum KE loss</td><td>Objects stick together</td></tr>
+    </tbody>
+</table>
+<div class="exam-tip">
+    📌 In elastic collisions, relative speed of approach = relative speed of separation (for one‑dimension). This can be used as a quick check.
+</div>
+
+<h3>Example – Elastic? (from notes)</h3>
+<p>1 kg trolley at 2 m/s hits stationary 3 kg trolley. After, 3 kg moves at 0.8 m/s. Find velocity of 1 kg trolley and determine if elastic.<br>
+Take original direction positive.<br>
+Conservation of momentum: 1×2 + 3×0 = 1×v + 3×0.8 → 2 = v + 2.4 → v = –0.4 m/s (reverses).<br>
+KE before = ½×1×2² = 2 J. KE after = ½×1×0.4² + ½×3×0.8² = 0.08 + 0.96 = 1.04 J.<br>
+KE lost → inelastic.</p>
+
+<hr>
+
+<h2>🛡️ 5. Safety Applications – Impulse and Force Reduction</h2>
+<div class="color-section">
+    <p>From F<sub>avg</sub> = Δp / Δt, for a given change in momentum, <strong>increasing the impact time reduces the average force</strong>.</p>
+    <ul>
+        <li><strong>Crumple zones / airbags / seat belts</strong> – increase collision time, reducing force on passengers.</li>
+        <li><strong>Air‑cushioned shoes / crash cushions</strong> – same principle.</li>
+    </ul>
+</div>
+<div class="exam-tip">
+    ✅ Past paper (2003/II/43, 2005/II/45): seat belts and crumple zones reduce force by increasing impact time, not by changing momentum change.
+</div>
+
+<hr>
+
+<h2>📈 6. Advanced Considerations for Collisions</h2>
+
+<h3>6.1 Vertical Collisions – Don’t Forget Weight!</h3>
+<div class="warning">
+    <strong>⚠️ Common mistake:</strong> When a ball hits the ground and bounces, students often use Δp = m(v – u) and then F = Δp/Δt, forgetting that this F is the <strong>net force</strong>. The normal reaction (contact force) from the ground is <strong>F<sub>net</sub> + weight</strong> (or – weight depending on sign convention).
+</div>
+<div class="key-point">
+    <strong>Correct approach:</strong> For an object in vertical collision:<br>
+    Net force = Rate of change of momentum = Δp/Δt.<br>
+    But net force = N – mg (taking upward positive).<br>
+    Therefore, N = mg + Δp/Δt (if upward direction positive).<br>
+    Example: A 0.5 kg ball hits ground at 5 m/s downward and rebounds at 3 m/s upward. Contact time 0.02 s. Δp = 0.5×(3 – (–5)) = 4 kg·m/s upward. Δp/Δt = 200 N upward. Net force = 200 N upward. N – mg = 200 → N = 200 + 0.5×9.81 ≈ 205 N. If you forget weight, you would get 200 N, which is incorrect.
+</div>
+
+<h3>6.2 Conservation of Momentum vs Type of Collision – Don’t Confuse</h3>
+<div class="key-point">
+    <strong>Momentum is conserved in ALL collisions</strong> (provided no external forces).<br>
+    The type (elastic/inelastic) only tells you whether <strong>kinetic energy</strong> is conserved. Even in a perfectly inelastic collision (objects stick), momentum is conserved.<br>
+    <strong>Never assume KE is conserved unless stated "elastic".</strong>
+</div>
+<div class="exam-tip">
+    📌 Past paper (1990/II/7): For an elastic collision, statement (1) is correct; (2) and (3) are wrong because momentum is conserved for the <strong>system</strong>, not necessarily each particle, and mechanical energy of each particle may not be conserved individually.
+</div>
+
+<h3>6.3 Kinetic Energy in Terms of Momentum – A Powerful Tool</h3>
+<div class="equation-box">
+    <p class="equation">KE = p² / (2m)</p>
+    <p>This form is especially useful in explosions where fragments have equal magnitude of momentum (since initial total momentum = 0).</p>
+</div>
+<div class="key-point">
+    <strong>Example (1999/II/8, 2001/II/11):</strong> A rocket at rest explodes into two parts of masses m₁ and m₂. By momentum conservation, m₁v₁ = m₂v₂ (magnitudes equal). Their kinetic energies: KE₁ = p²/(2m₁), KE₂ = p²/(2m₂) → KE₁/KE₂ = m₂/m₁. So the lighter fragment gets more kinetic energy.
+</div>
+<div class="exam-tip">
+    ✅ This relation also helps in questions like "ratio of kinetic energies after explosion" without needing velocities.
+</div>
+
+<h3>6.4 Graphs Related to Collisions</h3>
+<ul>
+    <li><strong>Force‑time (F‑t):</strong> Area = impulse = Δp. Used to find average force.</li>
+    <li><strong>Velocity‑time (v‑t):</strong> For two colliding objects, the graph shows velocities before and after. Sudden changes indicate collision. The relative speed before and after can show elasticity.</li>
+    <li><strong>Momentum‑time (p‑t):</strong> For a system with no external force, total momentum is constant (horizontal line). For individual objects, p changes but total remains same.</li>
+</ul>
+<div class="exam-tip">
+    📌 Past paper (2008/II/31): Velocity‑time graph for two trolleys colliding – use before/after velocities to find mass ratio via momentum conservation.
+</div>
+
+<hr>
+
+<h2>🧪 7. Worked Past Paper Questions</h2>
+
+<h3>Q1 (1991/II/11) – Head‑on collision</h3>
+<p>2 kg (4 m/s right) and 1 kg (2 m/s left) collide. After, 2 kg moves 1 m/s right. Find velocity of 1 kg.<br>
+Take right positive. Initial p = 2×4 + 1×(–2) = 8 – 2 = 6 kg·m/s.<br>
+After: p = 2×1 + 1×v = 2 + v. Set equal: 2 + v = 6 → v = 4 m/s (right). → Answer C.</p>
+
+<h3>Q2 (1992/II/5) – Plasticine sticking</h3>
+<p>Trolley 2 kg at 4 m/s, plasticine 2 kg dropped vertically (no horizontal momentum) sticks. Find KE loss.<br>
+Momentum conserved: 2×4 = (2+2)v → v = 2 m/s.<br>
+KE before = ½×2×16 = 16 J; KE after = ½×4×4 = 8 J; loss = 8 J → Answer C.</p>
+
+<h3>Q3 (1999/II/8) – Rocket explosion</h3>
+<p>Initially at rest, breaks into two parts moving opposite. Total momentum = 0 → momenta equal in magnitude. So correct: C (magnitudes equal).</p>
+
+<h3>Q4 (2000/II/10) – KE vs v² graph</h3>
+<p>Graph of KE vs v² is a straight line through origin. Slope = ½ m. From graph, when v² = 16, KE = 8 J → 8 = ½ m × 16 → m = 1 kg. At v = 4 m/s, p = m v = 4 kg·m/s → Answer A.</p>
+
+<h3>Q5 (2002/II/12) – Throwing ball</h3>
+<p>Grace (50 kg) throws 2 kg ball to Kitty (40 kg). After throw, Grace moves back at 0.8 m/s. Find Kitty's final speed.<br>
+System: Grace + ball + Kitty. Initially all at rest. After throw, ball moves right, Grace left, Kitty catches ball and moves left.<br>
+Let v<sub>ball</sub> = velocity of ball relative to ground after throw. Momentum conservation (horizontal):<br>
+0 = 50×(–0.8) + 2×v<sub>ball</sub> + 40×v<sub>Kitty</sub> (v<sub>Kitty</sub> is after catching, but ball and Kitty move together). Actually process: first Grace throws → momentum of Grace+ball = 0. After throw: 50×(–0.8) + 2×v<sub>ball</sub> = 0 → v<sub>ball</sub> = 20 m/s (right). Then ball caught by Kitty: momentum of ball+Kitty conserved during catch (no external horizontal force). Before catch: ball 2×20 = 40, Kitty 0. After: (40+2)v<sub>f</sub> = 42 v<sub>f</sub> = 40 → v<sub>f</sub> = 0.952 m/s (left). So statement (1) correct. (2) momentum of ball alone not conserved because Grace and Kitty exert forces. (3) KE decreases because inelastic catch. So (1) and (3) correct → Answer D.</p>
+
+<h3>Q6 (2008/II/29) – Explosion from v‑t graph</h3>
+<p>From v‑t graph, object A (0.3 kg) velocity jumps from 0 to 2 m/s in 0.2 s; object B velocity jumps from 0 to –6 m/s. Momentum: 0.3×2 + m<sub>B</sub>×(–6) = 0 → m<sub>B</sub> = 0.1 kg. Average force on B = Δp/Δt = (0.1×6)/0.2 = 3 N. (In the actual past paper options, correct pair is 0.1 kg and 3 N; ensure students understand the method.)</p>
+
+<hr>
+
+<h2>🧠 8. When to Use Momentum vs Energy?</h2>
+<table>
+    <thead>
+        <tr><th>Situation</th><th>Preferred Method</th><th>Reason</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Collision / explosion where forces are large & short</td><td>Conservation of momentum</td><td>Momentum conserved even if KE lost; external forces negligible during impact.</td></tr>
+        <tr><td>Need velocity after collision (with no other info)</td><td>Momentum only</td><td>If not elastic, energy alone insufficient.</td></tr>
+        <tr><td>Elastic collision, need velocities</td><td>Both momentum & KE conservation (or relative speed relation)</td><td>Two equations give two unknowns.</td></tr>
+        <tr><td>Finding force from impact</td><td>Impulse = Δp</td><td>Directly gives average force if contact time known.</td></tr>
+        <tr><td>Vertical motion after collision (e.g., pendulum)</td><td>Momentum for collision, then energy for swing</td><td>Often two‑stage problems.</td></tr>
+    </tbody>
+</table>
+
+<div class="exam-tip">
+    📌 <strong>Ballistic pendulum (2003/II/9):</strong> Use momentum for the bullet‑block collision (inelastic), then energy conservation for the swing to find height.
+</div>
+
+<hr>
+
+<h2>⚠️ 9. Common Mistakes & Exam Strategies</h2>
+<ul>
+    <li><strong>Sign convention:</strong> Always define a positive direction and stick to it. In head‑on collisions, one velocity will be negative.</li>
+    <li><strong>External forces:</strong> Momentum is conserved only if net external force = 0. In collisions with fixed wall, momentum is not conserved for the object+wall system (Earth provides external force).</li>
+    <li><strong>Elastic vs inelastic:</strong> Never assume KE is conserved unless stated "elastic".</li>
+    <li><strong>Impulse from graph:</strong> Area under F‑t graph, not the maximum force.</li>
+    <li><strong>Vertical collisions – include weight:</strong> When finding normal reaction, remember N = mg ± Δp/Δt.</li>
+    <li><strong>Units:</strong> Mass in kg, velocity in m/s → momentum in kg·m/s.</li>
+</ul>
+
+<div class="color-section">
+    <strong>Problem‑solving flow for collisions:</strong><br>
+    1. Identify the system and check external forces (if negligible, momentum conserved).<br>
+    2. Choose positive direction.<br>
+    3. Write total momentum before = total momentum after.<br>
+    4. If elastic, also write KE before = KE after (or use relative speed relation).<br>
+    5. Solve for unknowns.<br>
+    6. For force, use impulse = Δp = F<sub>avg</sub> Δt, and in vertical impacts include weight to find contact force.
+</div>
+
+<hr>
+
+<h2>📖 10. Formula Summary</h2>
+<div class="formula-card">
+    <strong>Momentum:</strong> p = m v<br>
+    <strong>Impulse:</strong> I = F Δt = Δp<br>
+    <strong>Conservation of momentum:</strong> m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂<br>
+    <strong>Elastic collision (1D):</strong> u₁ – u₂ = –(v₁ – v₂) (relative speed of approach = relative speed of separation)<br>
+    <strong>Kinetic energy in terms of momentum:</strong> KE = p²/(2m)<br>
+    <strong>Average force from impulse:</strong> F<sub>avg</sub> = Δp / Δt<br>
+    <strong>Vertical impact (contact force):</strong> N = mg + Δp/Δt (taking upward positive)
+</div>
+
+<hr>
+<footer>
+    <strong>⚠️ Note:</strong> This summary covers Linear Momentum (Mechanics). For kinematics, Newton’s laws, work‑energy, or other topics, refer to separate revision guides. Practice all past paper questions (1990–2023) to master concepts.
+</footer>
+
+</body>
+</html>

@@ -15,6 +15,7 @@ A Class B revision site for HKDSE Physics. The homepage links to topic summaries
 | Kinematics quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=kinematics` |
 | Force and Motion quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=force` |
 | Energy and Motion quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=energy` |
+| Momentum quiz | `https://shela1444.github.io/dse-physics/concept-check/RS_HKDSE_M_Mechanics_TF_Quiz.html?topic=momentum` |
 
 ## Deployment layout
 
@@ -41,7 +42,8 @@ dse-physics/
 │   ├── RS_HKDSE_M_Mechanics_TF_Quiz.html
 │   ├── RS_HKDSE_M_Kinematics.html
 │   ├── RS_HKDSE_M_Force and Motion.html
-│   └── RS_HKDSE_M_Energy and Motion.html
+│   ├── RS_HKDSE_M_Energy and Motion.html
+│   └── RS_HKDSE_M_Momentum.html
 └── supabase/
     ├── config.toml
     ├── bootstrap_teacher.sql

@@ -44,7 +44,7 @@
         subtitle.textContent = "Only account-synced attempts are shown here.";
     }
 
-    const TOPIC_KEYS = ["kinematics", "force", "energy"];
+    const TOPIC_KEYS = ["kinematics", "force", "energy", "momentum"];
 
     function emptyTopicStats() {
         return TOPIC_KEYS.reduce((stats, topic) => {
@@ -82,7 +82,9 @@
     function topicCard(topic, label, best, latest, attempts, lastAt) {
         const card = document.createElement("article");
         card.className = "progress-card" +
-            (topic === "force" ? " force" : topic === "energy" ? " energy" : "");
+            (topic === "force" ? " force" :
+                topic === "energy" ? " energy" :
+                    topic === "momentum" ? " momentum" : "");
 
         const head = document.createElement("div");
         head.className = "progress-card-head";
@@ -209,6 +211,14 @@
                     stats.energy.latest,
                     stats.energy.attempts,
                     stats.energy.lastAt
+                ),
+                topicCard(
+                    "momentum",
+                    "Momentum",
+                    stats.momentum.best,
+                    stats.momentum.latest,
+                    stats.momentum.attempts,
+                    stats.momentum.lastAt
                 )
             );
 
